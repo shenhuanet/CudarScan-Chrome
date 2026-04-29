@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CudarScan</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 350px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: whitesmoke;
+      border-radius: 8px;
+      color: #e0e6ed;
+      padding: 20px;
+    }
+    
+    h1 {
+      font-size: 20px;
+      color: #00d4ff;
+      text-align: center;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+      letter-spacing: 2px;
+    }
+    
+    .upload-container {
+      margin-bottom: 15px;
+    }
+    
+    #upload {
+      display: none;
+    }
+    
+    .upload-btn {
+      display: block;
+      width: 100%;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #0066cc 0%, #0099ff 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 153, 255, 0.3);
+      letter-spacing: 1px;
+    }
+    
+    .upload-btn:hover {
+      background: linear-gradient(135deg, #0099ff 0%, #00ccff 100%);
+      box-shadow: 0 6px 20px rgba(0, 204, 255, 0.5);
+      transform: translateY(-2px);
+    }
+    
+    .upload-btn:active {
+      transform: translateY(0);
+    }
+    
+    .image-container {
+      margin-top: 15px;
+      background: rgba(0, 212, 255, 0.05);
+      border: 2px solid rgba(0, 212, 255, 0.3);
+      border-radius: 8px;
+      padding: 10px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    #thumbnail {
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: 4px;
+      display: none;
+    }
+    
+    #thumbnail.show {
+      display: block;
+    }
+    
+    .placeholder-text {
+      color: #6b7b8c;
+      font-size: 12px;
+      text-align: center;
+    }
+    
+    #result {
+      margin-top: 15px;
+      padding: 15px;
+      background: rgba(0, 102, 204, 0.1);
+      border-left: 3px solid #00d4ff;
+      border-radius: 6px;
+      min-height: 50px;
+      font-size: 13px;
+      line-height: 1.6;
+      word-break: break-all;
+    }
+    
+    #result:empty::before {
+      content: '等待解析...';
+      color: #333333;
+      font-style: italic;
+    }
+    
+    #result.success {
+      border-left-color: #00ff88;
+      background: rgba(0, 255, 136, 0.1);
+    }
+    
+    #result.error {
+      border-left-color: #ff4757;
+      background: rgba(255, 71, 87, 0.1);
+    }
+    
+    .result-label {
+      color: #00d4ff;
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .result-content {
+      color: #333333;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚡ Cudar Scan</h1>
+  
+  <div class="upload-container">
+    <input type="file" id="upload" accept="image/*">
+    <label for="upload" class="upload-btn">📷 选择图片</label>
+  </div>
+  
+  <div class="image-container">
+    <img id="thumbnail" src="" alt="Image preview">
+    <div class="placeholder-text" id="placeholder">图片预览区域</div>
+  </div>
+  
+  <div id="result"></div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

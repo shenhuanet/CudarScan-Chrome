@@ -1,0 +1,25 @@
+{
+  "name": "cudar-scan",
+  "version": "1.0.0",
+  "description": "Chrome extension for scanning QR codes and barcodes",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "chrome-extension",
+    "qr-code",
+    "barcode",
+    "scanner"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@zxing/library": "^0.21.3"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
