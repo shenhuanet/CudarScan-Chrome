@@ -37,6 +37,24 @@ chrome.runtime.onStartup.addListener(() => {
 });
 
 /**
+ * 将扫描结果添加到历史记录
+ */
+async function addToHistory(data) {
+    if (!data) return;
+    
+    const { scanHistory = [] } = await chrome.storage.local.get(['scanHistory']);
+    
+    const newItem = {
+        content: data,
+        timestamp: new Date().toISOString()
+    };
+    
+    // 始终添加新记录到顶部，并只保留最近5条
+    const newHistory = [newItem, ...scanHistory].slice(0, 5); 
+    await chrome.storage.local.set({ scanHistory: newHistory });
+}
+
+/**
  * 处理右键菜单点击事件
  * Requirements: 2.1, 2.2
  */
@@ -68,6 +86,7 @@ async function handleContextMenuClick(info, tab) {
     if (result) {
         showResult(result);
         if (result.success) {
+            await addToHistory(result.data);
             chrome.tabs.sendMessage(tab.id, {action: 'showResult', result: result});
         }
     }
@@ -111,9 +130,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === 'decode-image') {
     (async () => {
       const result = await decode(message.imageDataUrl);
-      // Cache the result
+      // Cache the result and add to history
       if (result.success) {
-        await chrome.storage.local.set({ lastDecodeResult: result.data });
+        await addToHistory(result.data);
       }
       // Send result back to the popup
       chrome.runtime.sendMessage({ type: 'decode-result', data: result.data });
